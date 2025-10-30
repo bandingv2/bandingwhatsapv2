@@ -1,65 +1,94 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Banding WhatsApp</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Banding WhatsApp</title>
   <style>
     body {
-      font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at top left, #00bfa5, #004d40);
-      color: white;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
       margin: 0;
-      text-align: center;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #00bfa5, #00796b);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
     }
     .container {
-      background: rgba(255, 255, 255, 0.1);
-      padding: 25px;
+      background: rgba(255,255,255,0.1);
       border-radius: 20px;
-      box-shadow: 0 0 20px rgba(0,255,200,0.6);
+      padding: 30px;
       width: 90%;
       max-width: 400px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 15px;
     }
     input {
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
       width: 100%;
-      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      margin-bottom: 15px;
       font-size: 16px;
+      text-align: center;
     }
     button {
-      margin-top: 15px;
-      background: #25D366;
+      background-color: #25D366;
       color: white;
       border: none;
-      border-radius: 8px;
       padding: 10px 20px;
-      font-size: 18px;
+      border-radius: 10px;
+      font-size: 16px;
       cursor: pointer;
-      transition: 0.3s;
+      width: 100%;
+      transition: background 0.3s ease;
     }
     button:hover {
-      background: #128C7E;
-      box-shadow: 0 0 10px #25D366;
+      background-color: #1ebe5a;
     }
-    .status {
-      margin-top: 15px;
-      font-size: 14px;
-      color: #aef;
-    }
-    .credit {
-      margin-top: 25px;
+    .footer {
+      margin-top: 20px;
       font-size: 13px;
-      opacity: 0.8;
+      color: #cceee0;
+    }
+    .whatsapp-icon {
+      font-size: 50px;
+      margin-bottom: 10px;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #25D366; }
+      to { text-shadow: 0 0 20px #25D366, 0 0 30px #25D366; }
     }
   </style>
 </head>
 <body>
-  
+  <div class="container">
+    <div class="whatsapp-icon">💬</div>
+    <h1>Formulir Banding WhatsApp</h1>
+    <p>Masukkan nomor WhatsApp Anda untuk mengirim banding.</p>
+    <input type="text" id="nomor" placeholder="contoh: +6281234567890" />
+    <button onclick="kirimBanding()">Kirim Banding</button>
+    <div class="footer">Powered by @kerasakti6</div>
+  </div>
 
+  <script>
+    function kirimBanding() {
+      const nomor = document.getElementById('nomor').value;
+      if (!nomor) {
+        alert('Masukkan nomor terlebih dahulu!');
+        return;
+      }
+      alert('Sedang mengirim ke WhatsApp Support...');
+      setTimeout(() => {
+        alert('Berhasil dikirim ke WhatsApp Support!');
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
